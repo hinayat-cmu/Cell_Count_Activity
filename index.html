@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 6: Haemocytometer Cell Counting and Viability Analysis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    .wrapper {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-bottom: 24px;
+      color: #555;
+    }
+
+    .top {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      background: white;
+    }
+
+    .question-text p {
+      line-height: 1.5;
+      margin: 0 0 14px;
+    }
+
+    .question-text ol {
+      margin: 0;
+      padding-left: 22px;
+      line-height: 1.6;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(240px, 1fr));
+      gap: 14px 18px;
+      margin-top: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-wide {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 600;
+    }
+
+    input, textarea {
+      padding: 10px 12px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #1f6feb;
+      color: white;
+    }
+
+    button.secondary {
+      background: #6c757d;
+    }
+
+    button.print {
+      background: #198754;
+    }
+
+    .results {
+      margin-top: 24px;
+    }
+
+    .item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .full {
+      background: #e9f8ee;
+      border-left: 5px solid #2e9d51;
+    }
+
+    .partial {
+      background: #fff6dd;
+      border-left: 5px solid #d9a400;
+    }
+
+    .wrong {
+      background: #fdecec;
+      border-left: 5px solid #d93025;
+    }
+
+    .summary {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .worked, .certificate {
+      margin-top: 18px;
+      padding: 14px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      line-height: 1.6;
+      border: 1px solid #e1e4e8;
+    }
+
+    .certificate {
+      background: #ffffff;
+      border: 2px solid #1f6feb;
+    }
+
+    .note {
+      margin-top: 12px;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .small {
+      font-size: 0.92rem;
+      color: #555;
+    }
+
+    .hidden-print {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .top {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .hidden-print {
+        display: none !important;
+      }
+
+      .card, .certificate, .worked {
+        box-shadow: none;
+      }
+
+      .wrapper {
+        max-width: 100%;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Lab 6 Activity: Haemocytometer Cell Counting and Viability Analysis</h1>
+    <div class="subtitle">Count cells from the image, enter your calculations, and review your score.</div>
+
+    <div class="top">
+      <div class="card">
+        <img src="hemocytometer.png" alt="Haemocytometer grid image" />
+      </div>
+
+      <div class="card question-text">
+        <p>
+          This diagram represents a haemocytometer grid with blue cells indicating those stained with trypan blue and white cells which are unstained by trypan blue. To prepare this slide you mixed <strong>10 µL</strong> of the cell suspension with <strong>10 µL</strong> of trypan blue.
+        </p>
+        <p><strong>Use the diagram above to answer the following questions.</strong></p>
+        <ol>
+          <li>Showing your calculations, determine the concentration of viable cells per mL in the sample.</li>
+          <li>Showing all calculations, determine the percentage of viable cells in the sample.</li>
+          <li>Showing all calculations, determine what volume of cell suspension and what volume of media would be required to seed <strong>100,000 viable cells per well</strong> in <strong>6 wells</strong> of a 12-well plate. Assume the final volume in each well is <strong>1 mL</strong>. You may prepare a small excess volume to account for pipetting loss.</li>
+        </ol>
+        <p class="note">Small counting differences are accepted within a margin. For the seeding calculation, any correctly scaled excess volume is accepted.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 24px;">
+      <div class="form-grid">
+        <div class="field">
+          <label for="studentName">Student name</label>
+          <input id="studentName" type="text" />
+        </div>
+
+        <div class="field">
+          <label for="studentID">Student ID or Andrew ID</label>
+          <input id="studentID" type="text" />
+        </div>
+
+        <div class="field">
+          <label for="liveCount">Live (viable) cell count</label>
+          <input id="liveCount" type="number" step="1" />
+        </div>
+
+        <div class="field">
+          <label for="deadCount">Dead cell count</label>
+          <input id="deadCount" type="number" step="1" />
+        </div>
+
+        <div class="field">
+          <label for="totalCount">Total cell count</label>
+          <input id="totalCount" type="number" step="1" />
+        </div>
+
+        <div class="field">
+          <label for="avgCount">Average viable cells per square</label>
+          <input id="avgCount" type="number" step="0.01" />
+        </div>
+
+        <div class="field">
+          <label for="conc">Viable concentration (cells/mL)</label>
+          <input id="conc" type="number" step="1" />
+        </div>
+
+        <div class="field">
+          <label for="viability">Viability (%)</label>
+          <input id="viability" type="number" step="0.1" />
+        </div>
+
+        <div class="field">
+          <label for="cellVol">Cell suspension volume needed (mL)</label>
+          <input id="cellVol" type="number" step="0.01" />
+        </div>
+
+        <div class="field">
+          <label for="mediaVol">Media volume needed (mL)</label>
+          <input id="mediaVol" type="number" step="0.01" />
+        </div>
+
+        <div class="field field-wide">
+          <label for="workBox">Show your calculations</label>
+          <textarea id="workBox" placeholder="Show how you counted cells and performed your calculations here."></textarea>
+        </div>
+      </div>
+
+      <div class="actions hidden-print">
+        <button onclick="gradeAnswers()">Check Answers</button>
+        <button onclick="submitResults()">Submit Results</button>
+        <button class="print" onclick="printResult()">Print / Save PDF</button>
+        <button class="secondary" onclick="resetForm()">Reset</button>
+      </div>
+
+      <div class="small hidden-print" style="margin-top: 10px;">
+        For online recording, add your Google Apps Script URL in the <code>APPS_SCRIPT_URL</code> constant in the code below.
+      </div>
+
+      <div class="results" id="results"></div>
+      <div id="certificate" class="certificate" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "";
+
+    const answerKey = {
+      liveCount: 21,
+      deadCount: 2,
+      totalCount: 23,
+      avgCount: 5.25,
+      conc: 105000,
+      viability: 91.3
+    };
+
+    const tolerance = {
+      liveCount: { full: 1, partial: 2 },
+      deadCount: { full: 1, partial: 2 },
+      totalCount: { full: 1, partial: 2 },
+      avgCount: { full: 0.25, partial: 0.5 },
+      conc: { fullPct: 0.10, partialPct: 0.15 },
+      viability: { full: 3, partial: 5 },
+
+      // flexible seeding tolerances
+      minimumPrepGrace: 0.05,
+      scaleFullPct: 0.05,
+      scalePartialPct: 0.10
+    };
+
+    let latestScore = null;
+    let latestSummaryText = "";
+
+    function getNum(id) {
+      const value = document.getElementById(id).value.trim();
+      return value === "" ? NaN : Number(value);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function checkBand(value, target, fullTol, partialTol) {
+      const diff = Math.abs(value - target);
+      if (diff <= fullTol) return "full";
+      if (diff <= partialTol) return "partial";
+      return "wrong";
+    }
+
+    function checkPercentBand(value, target, fullPct, partialPct) {
+      const fracDiff = Math.abs(value - target) / target;
+      if (fracDiff <= fullPct) return "full";
+      if (fracDiff <= partialPct) return "partial";
+      return "wrong";
+    }
+
+    function makeItem(status, text) {
+      const div = document.createElement("div");
+      div.className = "item " + status;
+      div.innerHTML = text;
+      return div;
+    }
+
+    function resetForm() {
+      document.querySelectorAll("input, textarea").forEach(i => i.value = "");
+      document.getElementById("results").innerHTML = "";
+      document.getElementById("certificate").style.display = "none";
+      document.getElementById("certificate").innerHTML = "";
+      latestScore = null;
+      latestSummaryText = "";
+    }
+
+    function renderCertificate(score, totalPoints) {
+      const name = document.getElementById("studentName").value.trim();
+      const studentID = document.getElementById("studentID").value.trim();
+      const cert = document.getElementById("certificate");
+      const now = new Date();
+
+      cert.style.display = "block";
+      cert.innerHTML = `
+        <h3 style="margin-top:0;">Activity Result</h3>
+        <p><strong>Name:</strong> ${escapeHTML(name || "Not entered")}</p>
+        <p><strong>ID:</strong> ${escapeHTML(studentID || "Not entered")}</p>
+        <p><strong>Score:</strong> ${score.toFixed(1)} / ${totalPoints}</p>
+        <p><strong>Date:</strong> ${now.toLocaleString()}</p>
+        <p><strong>Status:</strong> Completed</p>
+        <p><strong>Submission summary:</strong> ${escapeHTML(latestSummaryText)}</p>
+        <p style="margin-bottom:0;"><em>Please take a screenshot or use Print / Save PDF for your records.</em></p>
+      `;
+    }
+
+    function gradeFlexibleSeeding(cellVol, mediaVol, viableConc) {
+      const wells = 6;
+      const desiredCellsPerWell = 100000;
+      const finalVolPerWell = 1.0;
+      const minRequiredVolume = wells * finalVolPerWell; // 6 mL minimum
+
+      const totalPrepared = cellVol + mediaVol;
+      const targetCellsNeeded = totalPrepared * desiredCellsPerWell;
+      const cellsProvided = cellVol * viableConc;
+
+      const relativeError = Math.abs(cellsProvided - targetCellsNeeded) / targetCellsNeeded;
+
+      const enoughTotalVolume = totalPrepared >= (minRequiredVolume - tolerance.minimumPrepGrace);
+
+      if (!enoughTotalVolume) {
+        return {
+          cellStatus: "wrong",
+          mediaStatus: "wrong",
+          cellMessage: `Not enough total mixture prepared. Cell + media should total at least about ${minRequiredVolume.toFixed(2)} mL for 6 wells.`,
+          mediaMessage: `Not enough total mixture prepared. Your entered total is ${totalPrepared.toFixed(2)} mL.`,
+          score: 0
+        };
+      }
+
+      if (relativeError <= tolerance.scaleFullPct) {
+        return {
+          cellStatus: "full",
+          mediaStatus: "full",
+          cellMessage: `Correct for a total preparation of ${totalPrepared.toFixed(2)} mL.`,
+          mediaMessage: `Correct for a total preparation of ${totalPrepared.toFixed(2)} mL.`,
+          score: 2
+        };
+      }
+
+      if (relativeError <= tolerance.scalePartialPct) {
+        return {
+          cellStatus: "partial",
+          mediaStatus: "partial",
+          cellMessage: `Close. Your answer is mostly correctly scaled for ${totalPrepared.toFixed(2)} mL total, but slightly off.`,
+          mediaMessage: `Close. Your answer is mostly correctly scaled for ${totalPrepared.toFixed(2)} mL total, but slightly off.`,
+          score: 1
+        };
+      }
+
+      const expectedCellVol = targetCellsNeeded / viableConc;
+      const expectedMediaVol = totalPrepared - expectedCellVol;
+
+      return {
+        cellStatus: "wrong",
+        mediaStatus: "wrong",
+        cellMessage: `Incorrect. For ${totalPrepared.toFixed(2)} mL total, cell suspension should be about ${expectedCellVol.toFixed(2)} mL.`,
+        mediaMessage: `Incorrect. For ${totalPrepared.toFixed(2)} mL total, media should be about ${expectedMediaVol.toFixed(2)} mL.`,
+        score: 0
+      };
+    }
+
+    function gradeAnswers() {
+      const results = document.getElementById("results");
+      results.innerHTML = "";
+
+      const inputs = {
+        liveCount: getNum("liveCount"),
+        deadCount: getNum("deadCount"),
+        totalCount: getNum("totalCount"),
+        avgCount: getNum("avgCount"),
+        conc: getNum("conc"),
+        viability: getNum("viability"),
+        cellVol: getNum("cellVol"),
+        mediaVol: getNum("mediaVol")
+      };
+
+      const name = document.getElementById("studentName").value.trim();
+
+      if (!name) {
+        results.appendChild(makeItem("wrong", "Please enter your name before checking answers."));
+        return;
+      }
+
+      if (
+        Number.isNaN(inputs.liveCount) ||
+        Number.isNaN(inputs.deadCount) ||
+        Number.isNaN(inputs.totalCount) ||
+        Number.isNaN(inputs.avgCount) ||
+        Number.isNaN(inputs.conc) ||
+        Number.isNaN(inputs.viability) ||
+        Number.isNaN(inputs.cellVol) ||
+        Number.isNaN(inputs.mediaVol)
+      ) {
+        results.appendChild(makeItem("wrong", "Please complete all numeric fields before checking your answers."));
+        return;
+      }
+
+      let full = 0;
+      let partial = 0;
+      let wrong = 0;
+      let score = 0;
+
+      const checks = [];
+
+      checks.push({
+        label: "Live cell count",
+        status: checkBand(inputs.liveCount, answerKey.liveCount, tolerance.liveCount.full, tolerance.liveCount.partial),
+        correct: answerKey.liveCount
+      });
+
+      checks.push({
+        label: "Dead cell count",
+        status: checkBand(inputs.deadCount, answerKey.deadCount, tolerance.deadCount.full, tolerance.deadCount.partial),
+        correct: answerKey.deadCount
+      });
+
+      checks.push({
+        label: "Total cell count",
+        status: checkBand(inputs.totalCount, answerKey.totalCount, tolerance.totalCount.full, tolerance.totalCount.partial),
+        correct: answerKey.totalCount
+      });
+
+      checks.push({
+        label: "Average viable cells per square",
+        status: checkBand(inputs.avgCount, answerKey.avgCount, tolerance.avgCount.full, tolerance.avgCount.partial),
+        correct: answerKey.avgCount
+      });
+
+      checks.push({
+        label: "Viable concentration",
+        status: checkPercentBand(inputs.conc, answerKey.conc, tolerance.conc.fullPct, tolerance.conc.partialPct),
+        correct: answerKey.conc.toLocaleString()
+      });
+
+      checks.push({
+        label: "Viability percentage",
+        status: checkBand(inputs.viability, answerKey.viability, tolerance.viability.full, tolerance.viability.partial),
+        correct: answerKey.viability.toFixed(1) + "%"
+      });
+
+      const seeding = gradeFlexibleSeeding(inputs.cellVol, inputs.mediaVol, answerKey.conc);
+
+      checks.push({
+        label: "Cell suspension volume",
+        status: seeding.cellStatus,
+        correct: seeding.cellMessage
+      });
+
+      checks.push({
+        label: "Media volume",
+        status: seeding.mediaStatus,
+        correct: seeding.mediaMessage
+      });
+
+      checks.forEach(c => {
+        if (c.status === "full") {
+          full++;
+          score += 1;
+          results.appendChild(makeItem("full", `<strong>${c.label}:</strong> Correct.`));
+        } else if (c.status === "partial") {
+          partial++;
+          score += 0.5;
+          results.appendChild(makeItem("partial", `<strong>${c.label}:</strong> ${c.correct}`));
+        } else {
+          wrong++;
+          results.appendChild(makeItem("wrong", `<strong>${c.label}:</strong> ${c.correct}`));
+        }
+      });
+
+      const totalPoints = checks.length;
+      latestScore = score;
+      latestSummaryText = `Full credit: ${full}, Partial credit: ${partial}, Incorrect: ${wrong}`;
+
+      const summary = document.createElement("div");
+      summary.className = "summary";
+      summary.innerHTML = `Score: ${score.toFixed(1)} / ${totalPoints} &nbsp;&nbsp;|&nbsp;&nbsp; ${latestSummaryText}`;
+      results.prepend(summary);
+
+      const worked = document.createElement("div");
+      worked.className = "worked";
+      worked.innerHTML = `
+        <strong>Worked solution</strong><br><br>
+
+        Viable cells = 21<br>
+        Dead cells = 2<br>
+        Total cells = 23<br><br>
+
+        Average viable cells per square = 21 ÷ 4 = 5.25<br>
+        Dilution factor = 2<br>
+        Viable concentration = 5.25 × 10<sup>4</sup> × 2 = 1.05 × 10<sup>5</sup> cells/mL<br><br>
+
+        Viability % = (21 ÷ 23) × 100 = 91.3%<br><br>
+
+        <strong>Flexible seeding logic</strong><br>
+        For 6 wells at 100,000 viable cells/well, the final mixture should contain 100,000 viable cells per mL.<br>
+        Minimum total preparation = 6.00 mL, but extra volume may be prepared for pipetting loss.<br><br>
+
+        Example 1: 6.00 mL total<br>
+        Cell suspension = 600,000 ÷ 105,000 = 5.71 mL<br>
+        Media = 6.00 - 5.71 = 0.29 mL<br><br>
+
+        Example 2: 7.00 mL total<br>
+        Cell suspension = 700,000 ÷ 105,000 = 6.67 mL<br>
+        Media = 7.00 - 6.67 = 0.33 mL<br><br>
+
+        Any answer is accepted as long as:<br>
+        1. Total prepared volume is enough for 6 wells<br>
+        2. Cell suspension and media add up correctly<br>
+        3. The mixture is scaled correctly to still give 100,000 viable cells per mL
+      `;
+      results.appendChild(worked);
+
+      renderCertificate(score, totalPoints);
+    }
+
+    async function submitResults() {
+      if (latestScore === null) {
+        alert("Please click 'Check Answers' before submitting.");
+        return;
+      }
+
+      if (!APPS_SCRIPT_URL) {
+        alert("No Apps Script URL has been added yet. Use Print / Save PDF or screenshot the result.");
+        return;
+      }
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        studentName: document.getElementById("studentName").value.trim(),
+        studentID: document.getElementById("studentID").value.trim(),
+        liveCount: getNum("liveCount"),
+        deadCount: getNum("deadCount"),
+        totalCount: getNum("totalCount"),
+        avgCount: getNum("avgCount"),
+        conc: getNum("conc"),
+        viability: getNum("viability"),
+        cellVol: getNum("cellVol"),
+        mediaVol: getNum("mediaVol"),
+        workBox: document.getElementById("workBox").value.trim(),
+        score: latestScore,
+        summary: latestSummaryText
+      };
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const text = await res.text();
+        let data = {};
+        try {
+          data = JSON.parse(text);
+        } catch {
+          data = { status: "unknown", raw: text };
+        }
+
+        if (data.status === "success") {
+          alert("Submission recorded successfully.");
+        } else {
+          alert("Submission may not have been recorded. Please also save a screenshot or PDF.");
+        }
+      } catch (err) {
+        alert("Could not submit online. Please save a screenshot or PDF and submit it manually.");
+      }
+    }
+
+    function printResult() {
+      window.print();
+    }
+  </script>
+</body>
+</html>
